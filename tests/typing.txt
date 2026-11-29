@@ -36,7 +36,7 @@ distlib==0.4.4
     # via virtualenv
 docutils==0.23
     # via antsibull-docutils
-filelock==4.3.1
+filelock==4.3.2
     # via
     #   python-discovery
     #   virtualenv
@@ -87,7 +87,7 @@ pyjwt==2.15.1
     # via pygithub
 pynacl==1.6.2
     # via pygithub
-python-discovery==1.9.7
+python-discovery==1.9.8
     # via
     #   nox
     #   virtualenv
@@ -116,5 +116,5 @@ urllib3==2.8.0
     # via
     #   pygithub
     #   requests
-virtualenv==21.15.13
+virtualenv==21.15.14
     # via nox
