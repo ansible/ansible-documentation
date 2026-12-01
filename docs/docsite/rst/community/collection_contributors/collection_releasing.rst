@@ -73,7 +73,10 @@ Options for releasing a collection
 
 There are several approaches on how to release a collection. If you are not aware of which approach to use, ask in the `Ansible Forum <https://forum.ansible.com>`_ or the ``#community`` Matrix channel.
 
-This section assumes that publishing the collection is done with `Zuul <https://github.com/ansible/project-config>`_ and that `antsibull-changelog <https://github.com/ansible-community/antsibull-changelog>`_ is used for the changelog.
+This section assumes that publishing the collection is done with `Zuul <https://github.com/ansible/zuul-config>`_ and that `antsibull-changelog <https://github.com/ansible-community/antsibull-changelog>`_ is used for the changelog.
+
+If your collection is hosted under the `ansible-collections <https://github.com/ansible-collections/>`_ or `ansible-community <https://github.com/ansible-community>`_ GitHub organization and uses the ``ansible`` or ``community`` namespace (for example, ``ansible.mariadb`` or ``community.dns``), you can publish releases to Ansible Galaxy and/or Automation Hub through `Zuul <https://gateway-cloud-softwarefactory.apps.ocp.cloud.ci.centos.org/zuul/t/ansible/projects>`_.
+`Submit a request <https://forum.ansible.com/c/service-requests/zuul-release-autopublishing-request/185>`_ to add your collection to tag-based release automatic publishing.
 
 Releasing without release branches
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
