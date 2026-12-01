@@ -101,6 +101,32 @@ Networking
 
 No notable changes
 
+Porting Guide for v14.7.0
+=========================
+
+Major Changes
+-------------
+
+community.zabbix
+^^^^^^^^^^^^^^^^
+
+- zabbix_agent role - add support for Zabbix 8.0 LTS. When ``zabbix_agent_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_agent_version`` to keep the previous version.
+- zabbix_javagateway role - add support for Zabbix 8.0 LTS. When ``zabbix_javagateway_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_javagateway_version`` to keep the previous version.
+- zabbix_proxy role - add support for Zabbix 8.0 LTS. When ``zabbix_proxy_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_proxy_version`` to keep the previous version.
+- zabbix_server role - add support for Zabbix 8.0 LTS. When ``zabbix_server_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_server_version`` to keep the previous version.
+- zabbix_web role - add support for Zabbix 8.0 LTS. When ``zabbix_web_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_web_version`` to keep the previous version.
+- zabbix_web_service role - add support for Zabbix 8.0 LTS. When ``zabbix_web_service_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_web_service_version`` to keep the previous version.
+
+Deprecated Features
+-------------------
+
+community.zabbix
+^^^^^^^^^^^^^^^^
+
+- zabbix_agent - Deprecated the platform-specific download variables ``zabbix_agent_win_package``, ``zabbix_agent_win_download_url``, ``zabbix_mac_package`` and ``zabbix_mac_download_link`` in favor of ``zabbix_agent_download_url`` (https://github.com/ansible-collections/community.zabbix/pull/1788).
+- zabbix_agent - ``zabbix_agent_logfile`` is deprecated in favor of ``zabbix_agent_log_file`` (https://github.com/ansible-collections/community.zabbix/pull/1800).
+- zabbix_agent, zabbix_javagateway, zabbix_proxy, zabbix_server and zabbix_web roles - ``enable_version_check`` is deprecated and will be removed in community.zabbix 5.0.0. Use the role-specific ``zabbix_agent_version_check``, ``zabbix_javagateway_version_check``, ``zabbix_proxy_version_check``, ``zabbix_server_version_check`` or ``zabbix_web_version_check`` instead (https://github.com/ansible-collections/community.zabbix/issues/1755).
+
 Porting Guide for v14.6.0
 =========================
 
