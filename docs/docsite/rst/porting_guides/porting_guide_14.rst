@@ -101,6 +101,56 @@ Networking
 
 No notable changes
 
+Porting Guide for v14.7.0
+=========================
+
+Known Issues
+------------
+
+cisco.meraki
+^^^^^^^^^^^^
+
+- devices_certificates_revoke, devices_live_tools_route_details, devices_live_tools_route_details_info, organizations_assurance_wireless_experience_successful_connections_by_network_info, organizations_certificates_authorities, organizations_certificates_authorities_info, organizations_certificates_authorities_jobs_info, organizations_certificates_authorities_revoke, organizations_certificates_revocation_lists_info, organizations_devices_certificates_info - These endpoints were added in Dashboard API v1.76.0 and are not yet available in any released Meraki Python SDK (the latest, 4.7.0, covers API v1.75.1). The modules fail until an SDK release that includes them is installed.
+- organizations_inventory_onboarding_cloud_monitoring_export_events, organizations_inventory_onboarding_cloud_monitoring_imports, organizations_inventory_onboarding_cloud_monitoring_imports_info, organizations_inventory_onboarding_cloud_monitoring_networks_info, organizations_sase_connectors_batch_create - The corresponding endpoints were removed from the Dashboard API (present in v1.69.0, absent since v1.72.0), so these modules can no longer succeed.
+
+Breaking Changes
+----------------
+
+cisco.meraki
+^^^^^^^^^^^^
+
+- The minimum supported ansible-core version is now 2.16.0 (`requires_ansible: '>=2.16.0'` in meta/runtime.yml). ansible-core 2.15 is no longer supported by Ansible Automation Platform.
+- networks_wireless_clients_connection_stats_info - Removed the `vlan` parameter, which is no longer supported by the Dashboard API.
+- networks_wireless_connection_stats_info - Removed the `vlan` parameter, which is no longer supported by the Dashboard API.
+- networks_wireless_devices_connection_stats_info - Removed the `vlan` parameter, which is no longer supported by the Dashboard API.
+- networks_wireless_failed_connections_info - Removed the `vlan` parameter, which is no longer supported by the Dashboard API.
+- networks_wireless_location_scanning - Removed the `ruleId` parameter, which is no longer supported by the Dashboard API.
+- organizations_inventory_onboarding_cloud_monitoring_prepare - Removed the module; its endpoint (createOrganizationInventoryOnboardingCloudMonitoringPrepare) was removed from the Dashboard API.
+- organizations_sase_sites_attach - Removed the `callback` parameter, which is no longer supported by the Dashboard API.
+
+Major Changes
+-------------
+
+community.zabbix
+^^^^^^^^^^^^^^^^
+
+- zabbix_agent role - add support for Zabbix 8.0 LTS. When ``zabbix_agent_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_agent_version`` to keep the previous version.
+- zabbix_javagateway role - add support for Zabbix 8.0 LTS. When ``zabbix_javagateway_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_javagateway_version`` to keep the previous version.
+- zabbix_proxy role - add support for Zabbix 8.0 LTS. When ``zabbix_proxy_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_proxy_version`` to keep the previous version.
+- zabbix_server role - add support for Zabbix 8.0 LTS. When ``zabbix_server_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_server_version`` to keep the previous version.
+- zabbix_web role - add support for Zabbix 8.0 LTS. When ``zabbix_web_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_web_version`` to keep the previous version.
+- zabbix_web_service role - add support for Zabbix 8.0 LTS. When ``zabbix_web_service_version`` is not set, the role now installs 8.0 instead of 7.4 where supported. Pin ``zabbix_web_service_version`` to keep the previous version.
+
+Deprecated Features
+-------------------
+
+community.zabbix
+^^^^^^^^^^^^^^^^
+
+- zabbix_agent - Deprecated the platform-specific download variables ``zabbix_agent_win_package``, ``zabbix_agent_win_download_url``, ``zabbix_mac_package`` and ``zabbix_mac_download_link`` in favor of ``zabbix_agent_download_url`` (https://github.com/ansible-collections/community.zabbix/pull/1788).
+- zabbix_agent - ``zabbix_agent_logfile`` is deprecated in favor of ``zabbix_agent_log_file`` (https://github.com/ansible-collections/community.zabbix/pull/1800).
+- zabbix_agent, zabbix_javagateway, zabbix_proxy, zabbix_server and zabbix_web roles - ``enable_version_check`` is deprecated and will be removed in community.zabbix 5.0.0. Use the role-specific ``zabbix_agent_version_check``, ``zabbix_javagateway_version_check``, ``zabbix_proxy_version_check``, ``zabbix_server_version_check`` or ``zabbix_web_version_check`` instead (https://github.com/ansible-collections/community.zabbix/issues/1755).
+
 Porting Guide for v14.6.0
 =========================
 
