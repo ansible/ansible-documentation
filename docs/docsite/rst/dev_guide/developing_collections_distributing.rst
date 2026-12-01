@@ -391,6 +391,12 @@ Publishing a collection from the website
 
 See the `Galaxy documentation <https://docs.ansible.com/projects/galaxy-ng/en/latest/usage_guide/collections.html#via-the-ui>`_ to learn how to publish your collection directly on the Galaxy website.
 
+Autopublishing with Zuul
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+If your collection is hosted under the `ansible-collections <https://github.com/ansible-collections/>`_ or `ansible-community <https://github.com/ansible-community>`_ GitHub organization and uses the ``ansible`` or ``community`` namespace (for example, ``ansible.mariadb`` or ``community.dns``), you can publish releases to Ansible Galaxy and/or Automation Hub through `Zuul <https://gateway-cloud-softwarefactory.apps.ocp.cloud.ci.centos.org/zuul/t/ansible/projects>`_.
+`Submit a request <https://forum.ansible.com/c/service-requests/zuul-release-autopublishing-request/185>`_ to add your collection to tag-based release automatic publishing.
+
 
 .. seealso::
 
