@@ -119,7 +119,7 @@ Working Groups enable Ansible community members to self-organize around specific
 Requesting a forum group
 ------------------------
 
-Forum groups are no longer created as working groups. Use existing `forum tags <https://forum.ansible.com/tags>`_ or `request<requesting_forum_tag>`_ a new one instead.
+Forum groups are no longer created as working groups. Use existing `forum tags <https://forum.ansible.com/tags>`_ or :ref:`request one <requesting_forum_tag>` instead.
 
 .. _requesting_forum_tag:
 
@@ -132,7 +132,7 @@ To request a new forum tag:
 2. Request the tag by creating a new topic under the `Forum Tag Requests category <https://forum.ansible.com/c/service-requests/forum-tag-requests/186>`_.
 
 Requesting a Matrix channel
-------------------------------------------
+---------------------------
 
 Consult the `Ansible Community Matrix FAQ <https://hackmd.io/@ansible-community/community-matrix-faq#How-do-I-create-a-public-community-room>`_.
 
