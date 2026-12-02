@@ -130,7 +130,11 @@ To request a new forum tag:
 
 1. First, check if there is no appropriate `tag <https://forum.ansible.com/tags>`_ you can use instead of creating a new one.
 2. Request the tag by creating a new topic under the `Forum Tag Requests category <https://forum.ansible.com/c/service-requests/forum-tag-requests/186>`_.
-3. If a Matrix chat channel is also needed, consult the `Ansible Community Matrix FAQ <https://hackmd.io/@ansible-community/community-matrix-faq#How-do-I-create-a-public-community-room>`_.
+
+Requesting a Matrix channel
+------------------------------------------
+
+Consult the `Ansible Community Matrix FAQ <https://hackmd.io/@ansible-community/community-matrix-faq#How-do-I-create-a-public-community-room>`_.
 
 .. _request_coll_repo:
 
