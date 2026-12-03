@@ -128,7 +128,7 @@ Requesting a forum tag
 
 To request a new forum tag:
 
-1. First, check if there is no appropriate `tag <https://forum.ansible.com/tags>`_ you can use instead of creating a new one.
+1. Check if there is an existing `tag <https://forum.ansible.com/tags>`_ you can use instead of creating a new one.
 2. Request the tag by creating a new topic under the `Forum Tag Requests category <https://forum.ansible.com/c/service-requests/forum-tag-requests/186>`_.
 
 Requesting a Matrix channel
