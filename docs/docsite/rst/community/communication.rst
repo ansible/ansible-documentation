@@ -141,7 +141,7 @@ Consult the `Ansible Community Matrix FAQ <https://hackmd.io/@ansible-community/
 Requesting a community collection repository
 --------------------------------------------
 
-Working groups are often built around Ansible community collections. You can use a repository under your organization or request one under `ansible-collections <https://github.com/ansible-collections>`_ on the forum. Create a topic in the `Project Discussions category and the 'coll-repo-request' tag <https://forum.ansible.com/new-topic?category=project&tags=coll-repo-request>`_.
+Working groups are often built around Ansible community collections. You can use a repository under your organization or request one under `ansible-collections <https://github.com/ansible-collections>`_ on the forum by creating a topic in the `Community Collection Repository Requests <https://forum.ansible.com/t/about-the-community-collection-repository-requests-category/46880>`_ category.
 
 .. _community_topics:
 
