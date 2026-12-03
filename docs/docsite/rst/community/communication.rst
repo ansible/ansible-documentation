@@ -114,19 +114,27 @@ Working groups
 
 Working Groups enable Ansible community members to self-organize around specific interests.
 
-Find a complete list of groups and their communication channels within the `Forum groups <https://forum.ansible.com/g>`_.
-
 .. _requesting_forum_group:
 
 Requesting a forum group
 ------------------------
 
-To request a new working group:
+Forum groups are no longer created as working groups. Use existing `forum tags <https://forum.ansible.com/tags>`_ or :ref:`request one <requesting_forum_tag>` instead.
 
-1. First, check if there is no appropriate `Forum group <https://forum.ansible.com/g>`_ you can join instead of starting a new one.
-2. Review the `things you can ask for post <https://forum.ansible.com/t/working-groups-things-you-can-ask-for/175>`_ regarding working groups.
-3. Submit your request in the `forum topic <https://forum.ansible.com/t/requesting-a-forum-group/503>`_.
-4. If a Matrix chat channel is also needed, consult the `Ansible Community Matrix FAQ <https://hackmd.io/@ansible-community/community-matrix-faq#How-do-I-create-a-public-community-room>`_.
+.. _requesting_forum_tag:
+
+Requesting a forum tag
+----------------------
+
+To request a new forum tag:
+
+1. Check if there is an existing `tag <https://forum.ansible.com/tags>`_ you can use instead of creating a new one.
+2. Request the tag by creating a new topic under the `Forum Tag Requests category <https://forum.ansible.com/c/service-requests/forum-tag-requests/186>`_.
+
+Requesting a Matrix channel
+---------------------------
+
+Consult the `Ansible Community Matrix FAQ <https://hackmd.io/@ansible-community/community-matrix-faq#How-do-I-create-a-public-community-room>`_.
 
 .. _request_coll_repo:
 
