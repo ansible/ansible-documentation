@@ -19,12 +19,13 @@ To configure a Galaxy server list in ``ansible.cfg``:
     The ``url`` option for each server name must end with a forward slash ``/``. If you do not set the API token in your Galaxy server list, use the ``--api-key`` argument to pass in the token to  the ``ansible-galaxy collection publish`` command.
 
 
-The following example shows how to configure multiple servers:
+The following example shows how to configure multiple servers, including both Keycloak refresh-token authentication
+(``my_galaxy_ng``) and Keycloak service-account authentication (``automation_hub``):
 
 .. code-block:: ini
 
     [galaxy]
-    server_list = my_org_hub, release_galaxy, test_galaxy, my_galaxy_ng
+    server_list = my_org_hub, release_galaxy, test_galaxy, my_galaxy_ng, automation_hub
 
     [galaxy_server.my_org_hub]
     url=https://automation.my_org/
@@ -39,11 +40,19 @@ The following example shows how to configure multiple servers:
     url=https://galaxy-dev.ansible.com/
     token=my_test_token
 
+    # Keycloak SSO using a refresh token and a custom client_id
     [galaxy_server.my_galaxy_ng]
     url=http://my_galaxy_ng:8000/api/automation-hub/
     auth_url=http://my_keycloak:8080/auth/realms/myco/protocol/openid-connect/token
     client_id=galaxy-ng
-    token=my_keycloak_access_token
+    token=my_keycloak_refresh_token
+
+    # Keycloak SSO using a service account (client_id and client_secret; do not set token)
+    [galaxy_server.automation_hub]
+    url=https://console.redhat.com/api/automation-hub/content/published/
+    auth_url=https://sso.redhat.com/auth/realms/redhat-external/protocol/openid-connect/token
+    client_id=my_service_account_client_id
+    client_secret=my_service_account_client_secret
 
 .. note::
     You can use the ``--server`` command line argument to select an explicit Galaxy server in the ``server_list`` and
@@ -53,24 +62,39 @@ The following example shows how to configure multiple servers:
 **Galaxy server list configuration options**
 
 The :ref:`galaxy_server_list` option is a list of server identifiers in a prioritized order. When searching for a
-collection, the install process will search in that order, for example, ``automation_hub`` first, then ``my_org_hub``, ``release_galaxy``, and
-finally ``test_galaxy`` until the collection is found. The actual Galaxy instance is then defined under the section
-``[galaxy_server.{{ id }}]`` where ``{{ id }}`` is the server identifier defined in the list. This section can then
-define the following keys:
+collection, the install process will search in that order, for example, ``my_org_hub`` first, then
+``release_galaxy``, ``test_galaxy``, ``my_galaxy_ng``, and finally ``automation_hub`` until the collection is found.
+The actual Galaxy instance is then defined under the section ``[galaxy_server.{{ id }}]`` where ``{{ id }}`` is the
+server identifier defined in the list. This section can then define the following keys:
 
 * ``url``: The URL of the Galaxy instance to connect to. Required.
-* ``token``: An API token key to use for authentication against the Galaxy instance. Mutually exclusive with ``username``.
+* ``token``: An API token key (or a Keycloak refresh token when used with ``auth_url``) to use for authentication
+  against the Galaxy instance. Mutually exclusive with ``username``. Ignored if ``auth_url`` and ``client_secret``
+  are also set.
 * ``username``: The username to use for basic authentication against the Galaxy instance. Mutually exclusive with ``token``.
 * ``password``: The password to use, in conjunction with ``username``, for basic authentication.
-* ``auth_url``: The URL of a Keycloak server 'token_endpoint' if using SSO authentication (for example, galaxyNG). Mutually exclusive with ``username``. Requires ``token``.
+* ``auth_url``: The URL of a Keycloak server ``token_endpoint`` if using SSO authentication (for example, galaxyNG or
+  Red Hat Automation Hub). Mutually exclusive with ``username``. Requires either ``token`` (for refresh-token
+  authentication) or ``client_id`` and ``client_secret`` (for service-account authentication).
 * ``validate_certs``: Whether or not to verify TLS certificates for the Galaxy server. This defaults to True unless the ``--ignore-certs`` option is provided or ``GALAXY_IGNORE_CERTS`` is configured to True.
-* ``client_id``: The Keycloak token's client_id to use for authentication. Requires ``auth_url`` and ``token``. The default ``client_id`` is cloud-services to work with Red Hat SSO.
+* ``client_id``: The Keycloak ``client_id`` to use for SSO authentication. Requires ``auth_url`` and either
+  ``client_secret`` (for service-account authentication) or ``token`` (for refresh-token authentication). The default
+  ``client_id`` is ``cloud-services`` to work with Red Hat SSO refresh tokens.
+* ``client_secret``: The Keycloak service account client secret to use for OAuth2 ``client_credentials`` authentication
+  (added in ``ansible-core`` 2.19). Requires ``auth_url`` and ``client_id``. If both ``client_secret`` and ``token``
+  are configured, ``token`` is ignored.
 * ``timeout``: The maximum number of seconds to wait for a response from the Galaxy server.
 
 As well as defining these server options in the ``ansible.cfg`` file, you can also define them as environment variables.
 The environment variable is in the form ``ANSIBLE_GALAXY_SERVER_{{ id }}_{{ key }}`` where ``{{ id }}`` is the upper
 case form of the server identifier and ``{{ key }}`` is the key to define. For example, you can define ``token`` for
 ``release_galaxy`` by setting ``ANSIBLE_GALAXY_SERVER_RELEASE_GALAXY_TOKEN=secret_token``.
+
+For Keycloak service-account authentication, you can pass ``client_id`` and ``client_secret`` as environment variables
+instead of storing credentials in ``ansible.cfg``. For example, for the ``automation_hub`` server above, set
+``ANSIBLE_GALAXY_SERVER_AUTOMATION_HUB_CLIENT_ID`` and ``ANSIBLE_GALAXY_SERVER_AUTOMATION_HUB_CLIENT_SECRET``
+(``url`` and ``auth_url`` must still be defined in ``ansible.cfg`` or through ``ANSIBLE_GALAXY_SERVER_AUTOMATION_HUB_URL``
+and ``ANSIBLE_GALAXY_SERVER_AUTOMATION_HUB_AUTH_URL``).
 
 For operations that use only one Galaxy server (for example, the ``publish``, ``info``, or ``install`` commands). the ``ansible-galaxy collection`` command uses the first entry in the
 ``server_list``, unless you pass in an explicit server with the ``--server`` argument.
