@@ -70,7 +70,7 @@ colorama==0.4.6 ; os_name == 'nt' or sys_platform == 'win32'
     # via
     #   build
     #   sphinx
-cryptography==50.0.2
+cryptography==51.0.1
     # via -r tests/requirements.in
 docutils==0.22.4
     # via
@@ -86,7 +86,7 @@ frozenlist==1.8.0
     #   aiosignal
 graphemeu==0.11.0 ; python_full_version < '3.15'
     # via antsibull-docutils
-idna==3.20
+idna==3.21
     # via
     #   requests
     #   yarl
@@ -164,7 +164,7 @@ semantic-version==2.10.0
     #   antsibull-docs
 six==1.17.0
     # via twiggy
-snowballstemmer==3.1.1
+snowballstemmer==3.2.1
     # via sphinx
 sphinx==9.2.0
     # via
