@@ -2,6 +2,7 @@
 # antsibull-docs that production builds rely upon.
 # This constraint file also pins other versions for which there are known limitations.
 
+# TODO: Before branching stable-2.23, check whether all collections fixed the bugs preventing antsibull-docs 2.29 from parsing their documentation
 antsibull-docs == 2.29.2  # currently approved version
 
 sphinx-rtd-theme >= 2.0.0  # Fix 404 pages with new sphinx -- https://github.com/ansible/ansible-documentation/issues/678
