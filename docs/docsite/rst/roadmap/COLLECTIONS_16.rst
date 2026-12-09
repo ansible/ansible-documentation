@@ -26,7 +26,7 @@ The schedule follows the :ref:`ansible-core 2.23 release schedule <core_roadmap_
 :2027-04-05: Start of ansible-core 2.23 betas.
 :2027-04-06: Ansible-16.0.0 alpha1; there will be more alpha releases usually following additional ansible-core 2.23 betas.
 :2027-04-26: First ansible-core 2.23 release candidate.
-:2027-04-27: Ansible-15.0.0 alphaX; there might be more alpha releases following additional ansible-core 2.23 release candidates.
+:2027-04-27: Ansible-16.0.0 alphaX; there might be more alpha releases following additional ansible-core 2.23 release candidates.
 :2027-05-17: Ansible-core-2.23.0 released.
 :2027-05-17: Last day for collections to make backwards incompatible releases that will be accepted into Ansible-16. This includes adding new collections to Ansible 16.0.0; from now on new collections have to wait for 16.1.0 or later.
 :2027-05-18: Ansible-16.0.0 beta1 -- feature freeze [2]_ (collection owners and interested users should test for bugs).
