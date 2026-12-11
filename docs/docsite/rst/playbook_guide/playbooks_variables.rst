@@ -480,7 +480,7 @@ Ansible does apply variable precedence, and you might have a use for it. Here is
   #. include_vars
   #. Registered vars and set_facts
   #. Role (and include_role) params
-  #. include params
+  #. include params (for example, :ref:`variables passed to included tasks <include_task_variables>`)
   #. Extra vars (for example, ``-e "user=my_user"``)(always win precedence)
 
 In general, Ansible gives precedence to variables that were defined more recently, more actively, and with more explicit scope. Variables in the defaults folder inside a role are easily overridden. Anything in the vars directory of the role overrides previous versions of that variable in the namespace. Host or inventory variables override role defaults, but explicit includes such as the vars directory or an ``include_vars`` task override inventory variables.
@@ -498,6 +498,58 @@ Ansible merges different variables set in inventory so that more specific settin
 .. note:: Within any section, redefining a var overrides the previous instance. If multiple groups have the same variable, the last one loaded wins. If you define a variable twice in a play's ``vars:`` section, the second one wins.
 
 The previous text describes the default config ``hash_behavior=replace``. Switch to ``merge`` to overwrite only partially.
+
+.. _include_task_variables:
+
+Pass variables to included tasks
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+To pass a variable to a task file included with ``ansible.builtin.include_tasks``,
+set it under ``vars`` on the include task. The precedence list calls these
+values *include params*. This does not load a variables file like
+``ansible.builtin.include_vars`` does.
+
+In ``playbook.yml``, define a play variable and pass a different value to the
+included tasks:
+
+.. code-block:: yaml
+
+    ---
+    - name: Compare play variables and include parameters
+      hosts: localhost
+      connection: local
+      gather_facts: false
+      vars:
+        greeting: hello from the play
+      tasks:
+        - name: Pass a different greeting to the included tasks
+          ansible.builtin.include_tasks: show-greeting.yml
+          vars:
+            greeting: hello from the include
+
+        - name: Show the greeting after the include
+          ansible.builtin.debug:
+            var: greeting
+
+Create ``show-greeting.yml`` in the same directory:
+
+.. code-block:: yaml
+
+    ---
+    - name: Show the greeting in the included file
+      ansible.builtin.debug:
+        var: greeting
+
+Run the playbook locally:
+
+.. code-block:: bash
+
+    ansible-playbook -i localhost, playbook.yml
+
+The included task prints ``hello from the include``. The next task prints
+``hello from the play``, because the variable passed to the include does not
+change the play variable.
+
 
 .. _variable_scopes:
 
