@@ -50,7 +50,13 @@ Plugin API
 Command Line
 ============
 
-No notable changes
+* ``ansible-playbook --start-at-task`` now exits with a non-zero return code
+  when no task matches the given name. Previously it printed
+  ``[ERROR]: No matching task "<name>" found.`` but still exited with return
+  code 0, so scripts and CI pipelines could mistake a run that executed no
+  tasks for a successful one. If you relied on the old exit code, check the
+  task name passed to ``--start-at-task``, or handle the non-zero exit code
+  explicitly in your script.
 
 .. _2.23_deprecated:
 
