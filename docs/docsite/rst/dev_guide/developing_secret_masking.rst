@@ -44,9 +44,10 @@ Propagation from a worker to the controller happens when the worker sends its re
    Masking works by searching output for the exact registered string. A registered secret is masked wherever it appears, including inside a longer word or value, so avoid registering very short or common values. See :ref:`secret_masking_length_rules` for the rules that apply to short, overlapping, and adjacent secrets. If you know a secret can also appear in output in another shape or format, register that form as well so it is redacted too. A base64 encoded or URL encoded copy of a registered secret is a different string and is not masked on its own. The JSON-escaped form of a secret is the one exception. Because most Ansible output and module data is JSON, the registry derives the escaped forms of each secret itself, with and without ``\uXXXX`` escapes for non-ASCII characters, and masks those as well.
 
 .. note::
-   A value tagged as unsafe by Jinja (``AnsibleUnsafeText``/``AnsibleUnsafeBytes``) is
-   unaffected by secret masking and vice versa. Unsafe tagging happens during templating;
-   masking happens later, at output. A value can be both unsafe and registered as a secret.
+   Unsafe tagging (``AnsibleUnsafeText``/``AnsibleUnsafeBytes``) controls whether a value is
+   templated by Jinja. Secret masking controls whether a value is redacted in output. The two
+   are independent: a value can be unsafe, a registered secret, both, or neither, and neither
+   mechanism affects the other.
 
 The ``ansible.module_utils.secrets`` API
 ========================================
@@ -165,14 +166,14 @@ masking:
 .. code-block:: python
 
     try:
-        from ansible.module_utils.secrets import register_secret, register_secrets  # type: ignore[import-not-found]
+        from ansible.module_utils.secrets import register_secret, register_secrets, mask_secrets  # type: ignore[import-not-found]
 
         HAS_SECRETS_API = True
     except ImportError:
         HAS_SECRETS_API = False
 
 
-    def mark_as_secret(value):
+    def register_secret_or_not(value):
         """Register a string as a secret."""
         if HAS_SECRETS_API:
             value = register_secret(value)
@@ -180,7 +181,7 @@ masking:
 
 ``register_secret()`` and ``register_secrets()`` always return the value
 unchanged, so this wrapper's behavior does not change on older ansible-core
-other than the absence of masking. Write one wrapper per collection and call
+other than the value not being registered as a secret. Write one wrapper per collection and call
 it everywhere, rather than guarding the import at each call site.
 
 .. warning::
