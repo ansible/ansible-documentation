@@ -43,6 +43,12 @@ Propagation from a worker to the controller happens when the worker sends its re
 .. note::
    Masking works by searching output for the exact registered string. A registered secret is masked wherever it appears, including inside a longer word or value, so avoid registering very short or common values. See :ref:`secret_masking_length_rules` for the rules that apply to short, overlapping, and adjacent secrets. If you know a secret can also appear in output in another shape or format, register that form as well so it is redacted too. A base64 encoded or URL encoded copy of a registered secret is a different string and is not masked on its own. The JSON-escaped form of a secret is the one exception. Because most Ansible output and module data is JSON, the registry derives the escaped forms of each secret itself, with and without ``\uXXXX`` escapes for non-ASCII characters, and masks those as well.
 
+.. note::
+   Unsafe tagging (``AnsibleUnsafeText``/``AnsibleUnsafeBytes``) controls whether a value is
+   templated by Jinja. Secret masking controls whether a value is redacted in output. The two
+   are independent: a value can be unsafe, a registered secret, both, or neither, and neither
+   mechanism affects the other.
+
 The ``ansible.module_utils.secrets`` API
 ========================================
 
@@ -147,6 +153,52 @@ Anything you write outside of an egress boundary is not masked. Call ``mask_secr
 
     with open('/var/log/my_plugin.log', 'a') as fd:
         fd.write(mask_secrets(f"request completed: {response_text}\n"))
+
+Supporting ansible-core versions before 2.22
+--------------------------------------------
+
+Collections that support ansible-core versions before 2.22 cannot import
+``ansible.module_utils.secrets`` unconditionally. The module does not exist on
+those versions, and the import raises ``ImportError``. Guard the import and
+fall back to no-op wrappers so the same code runs on older versions without
+masking:
+
+.. code-block:: python
+
+    try:
+        from ansible.module_utils.secrets import register_secret, register_secrets, mask_secrets  # type: ignore[import-not-found]
+
+        HAS_SECRETS_API = True
+    except ImportError:
+        HAS_SECRETS_API = False
+
+
+    def register_secret_or_not(value):
+        """Register a string as a secret."""
+        if HAS_SECRETS_API:
+            value = register_secret(value)
+        return value
+
+``register_secret()`` and ``register_secrets()`` always return the value
+unchanged, so this wrapper's behavior does not change on older ansible-core
+other than the value not being registered as a secret. Write one wrapper per collection and call
+it everywhere, rather than guarding the import at each call site.
+
+.. warning::
+   ``mask_secrets()`` has no equivalent on versions before 2.22. A guarded
+   call falls back to returning the value unchanged:
+
+   .. code-block:: python
+
+       def mask_secrets_or_not(value):
+           if HAS_SECRETS_API:
+               return mask_secrets(value)
+           return value
+
+   This does not introduce a new risk. Output written outside of an Ansible
+   egress boundary was never masked on versions before 2.22, so this preserves
+   existing behavior rather than weakening it. Document clearly, wherever you
+   call this wrapper, that it has no effect on older ansible-core.
 
 Deprecated helpers
 ------------------
