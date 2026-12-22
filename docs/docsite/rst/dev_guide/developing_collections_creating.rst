@@ -26,7 +26,7 @@ You can choose from the following options to create the shell of a new collectio
 
 * ``ansible-galaxy collection init`` - Creates a minimal collection structure. Optionally include a :ref:`custom collection template<creating_collection_from_custom_template>` to initialize a collection with your customized structure.
 * :ref:`community-maintained collection template<creating_collection_from_community_template>` - Creates a collection structure compatible with the Ansible community guidelines.
-* :ref:`ansible-creator<creating_collection_with_ansible-creator>` - Creates a collection structure compatible with the `Ansible Development Tools <https://docs.ansible.com/projects/dev-tools/>`_, complete with sample plugin Python files.
+* :ref:`ansible-creator<creating_collection_with_ansible-creator>` - Creates a collection structure compatible with the `Ansible Development Tools <https://docs.ansible.com/projects/dev-tools/>`__, complete with sample plugin Python files.
 
 
 .. _collection_naming:
@@ -108,7 +108,7 @@ To learn more about the ``ansible-galaxy`` command-line tool, see the :ref:`ansi
 Creating a collection from the Ansible community template
 =========================================================
 
-You can optionally create a collection structure that is compatible with the Ansible Community package and the `ansible-collections <https://github.com/ansible-collections>`_ GitHub organization. This collection structure includes more files than the minimalist collection structure created by the ``ansible-galaxy collection init`` command.  
+You can optionally create a collection structure that is compatible with the Ansible Community package and the `ansible-collections <https://github.com/ansible-collections>`__ GitHub organization. This collection structure includes more files than the minimalist collection structure created by the ``ansible-galaxy collection init`` command.  
 
 Follow the `Github instructions <https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template>`_ to create a collection from the `community template <https://github.com/ansible-collections/collection_template>`_.
 
