@@ -24,7 +24,7 @@ ansible-pygments==0.1.2
     #   sphinx-ansible-theme
 antsibull-changelog==0.38.0
     # via antsibull-docs
-antsibull-core==3.6.0
+antsibull-core==3.7.0
     # via antsibull-docs
 antsibull-docs==2.29.2
     # via
@@ -92,7 +92,7 @@ idna==3.22
     # via
     #   requests
     #   yarl
-imagesize==2.0.1
+imagesize==2.0.2
     # via sphinx
 jinja2==3.1.6
     # via
@@ -131,7 +131,7 @@ pydantic==2.14.4
     #   antsibull-docs
 pydantic-core==2.50.5
     # via pydantic
-pygments==2.21.0
+pygments==2.21.1
     # via
     #   ansible-pygments
     #   sphinx
