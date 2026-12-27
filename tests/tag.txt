@@ -20,7 +20,7 @@ pydantic==2.14.4
     # via typer
 pydantic-core==2.50.5
     # via pydantic
-pygments==2.21.0
+pygments==2.21.1
     # via rich
 rich==15.0.0
     # via typer
@@ -28,7 +28,7 @@ shellingham==1.5.4
     # via typer
 smmap==5.0.3
     # via gitdb
-typer==0.29.5
+typer==0.30.1
     # via typer-slim
 typer-slim==0.24.0
     # via -r tests/tag.in
