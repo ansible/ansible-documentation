@@ -60,7 +60,7 @@ mypy-extensions==1.2.0
     # via
     #   librt
     #   mypy
-nox==2026.10.20
+nox==2026.12.24
     # via -r tests/typing.in
 packaging==26.4
     # via
@@ -81,13 +81,13 @@ pydantic-core==2.50.5
     # via pydantic
 pygithub==2.11.0
     # via -r tests/../hacking/pr_labeler/requirements.txt
-pygments==2.21.0
+pygments==2.21.1
     # via rich
 pyjwt==2.15.1
     # via pygithub
 pynacl==1.6.2
     # via pygithub
-python-discovery==1.9.15
+python-discovery==1.9.16
     # via
     #   nox
     #   virtualenv
@@ -97,7 +97,7 @@ rich==15.0.0
     # via typer
 shellingham==1.5.4
     # via typer
-typer==0.29.5
+typer==0.30.1
     # via typer-slim
 typer-slim==0.24.0
     # via -r tests/../hacking/pr_labeler/requirements.txt
