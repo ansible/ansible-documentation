@@ -217,8 +217,8 @@ You can specify a pattern as a regular expression by starting the pattern with `
 
     ~(web|db).*\.example\.com
 
-Patterns and ad-hoc commands
-----------------------------
+Changing the behavior of patterns in ad-hoc commands
+----------------------------------------------------
 
 You can change the behavior of the patterns defined in ad-hoc commands using command-line options.
 You can also limit the hosts you target on a particular run with the ``--limit`` flag.
@@ -247,8 +247,8 @@ You can also limit the hosts you target on a particular run with the ``--limit``
 
     $ ansible all -m <module> -a "<module options>" --limit 'group1'
 
-Patterns and ansible-playbook flags
------------------------------------
+Changing the behavior of patterns in playbooks
+----------------------------------------------
 
 You can change the behavior of the patterns defined in playbooks using command-line options. For example, you can run a playbook that defines ``hosts: all`` on a single host by specifying ``-i 127.0.0.2,`` (note the trailing comma). This works even if the host you target is not defined in your inventory, but this method will NOT read your inventory for variables tied to this host and any variables required by the playbook will need to be specified manually at the command line. You can also limit the hosts you target on a particular run with the ``--limit`` flag, which will reference your inventory:
 
