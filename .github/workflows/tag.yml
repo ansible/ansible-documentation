@@ -17,6 +17,7 @@ permissions:
 jobs:
   tag:
     runs-on: "ubuntu-latest"
+    if: github.repository == 'ansible/ansible-documentation'
     environment: github-bot
     permissions:
       contents: write
