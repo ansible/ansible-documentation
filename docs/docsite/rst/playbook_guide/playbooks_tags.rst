@@ -155,7 +155,7 @@ This example runs all 3 tasks if called without specifying ``--tags`` but only r
 Adding tags to plays
 ^^^^^^^^^^^^^^^^^^^^
 
-If all the tasks in a play should get the same tag, you can add the tag at the level of the play. For example, if you had a play with only the NTP tasks, you could tag the entire play:
+If all the tasks in a play should get the same tag, you can add the tag at the level of the play. Every task in the play then inherits the tag (see :ref:`tag_inheritance`). Adding the tag does not by itself select or skip those tasks: if you run the playbook without ``--tags`` or ``--skip-tags``, the tasks still run as usual, apart from any tasks tagged ``never`` (see :ref:`using_tags`). For example, if you had a play with only the NTP tasks, you could tag the entire play:
 
 .. code-block:: yaml
 
@@ -199,7 +199,7 @@ There are three ways to add tags to roles:
   #. Add the same tag or tags to all tasks in the role by setting tags on a static ``import_role`` in your playbook. See examples in :ref:`tags_on_imports`.
   #. Add a tag or tags to individual tasks or blocks within the role itself. This is the only approach that allows you to select or skip some tasks within the role. To select or skip tasks within the role, you must have tags set on individual tasks or blocks, use the dynamic ``include_role`` in your playbook, and add the same tag or tags to the include. When you use this approach, and then run your playbook with ``--tags foo``, Ansible runs the include itself plus any tasks in the role that also have the tag ``foo``. See :ref:`tags_on_includes` for details.
 
-When you incorporate a role in your playbook statically with the ``roles`` keyword, Ansible adds any tags you define to all the tasks in the role. For example:
+When you incorporate a role in your playbook statically with the ``roles`` keyword, Ansible adds any tags you define to all the tasks in the role. As with a play-level tag, this does not by itself select or skip the role's tasks when you run the playbook without ``--tags`` or ``--skip-tags``; the tasks still run as usual, apart from any tasks tagged ``never``. For example:
 
 .. code-block:: yaml
 
