@@ -79,7 +79,10 @@ jobs:
 
   deploy-package-docs:
     name: 🚀 Deploy
-    if: github.event_name == 'workflow_dispatch' && github.event.inputs.deploy == 'true'
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      && github.event.inputs.deploy == 'true'
+      && github.repository == 'ansible/ansible-documentation'
     needs: build-package-docs
     uses: $/.github/workflows/reusable-deploy-docs.yaml
     with:
